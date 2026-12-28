@@ -1,0 +1,46 @@
+# 3D models
+
+Models built from Python scripts with Blender's `bpy` module. Every model has a script, a Blender file, GLB files, a parts list and preview renders.
+
+| Model | Preview | Width x height x depth (m) | Files |
+|---|---|---|---|
+| [Gaming PC](gaming-pc/) | <img src="gaming-pc/renders/hero.png" width="220"> | 0.231 x 0.507 x 0.462 | [web GLB](gaming-pc/gaming_pc.web.glb), [full GLB](gaming-pc/gaming_pc.glb), [.blend](gaming-pc/gaming_pc.blend) |
+| [Captain Drizzle](captain-drizzle/) | <img src="captain-drizzle/renders/front.png" width="220"> | 0.868 x 1.41 x 0.706 | [web GLB](captain-drizzle/captain_drizzle.web.glb), [full GLB](captain-drizzle/captain_drizzle.glb), [.blend](captain-drizzle/captain_drizzle.blend) |
+
+## For AI assistants
+
+1. Read [`catalog.json`](catalog.json). It lists every model with tags, size, orientation, triangle count, file paths and notes.
+2. Look at the preview images to check that a model fits.
+3. Download with `raw_base_url` + the file path, for example:
+   `https://raw.githubusercontent.com/saquelain/models/main/captain-drizzle/captain_drizzle.web.glb`
+
+Which file to use:
+
+- **`*.web.glb`**: websites and games. Small, but the loader needs meshopt support.
+- **`*.glb`**: other tools. Same model without geometry compression.
+- **`*.blend`**: editing and rendering in Blender (made with 5.3).
+- **`build_*.py`**: changing the model itself.
+
+In three.js:
+
+```js
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const { scene: model } = await loader.loadAsync('captain_drizzle.web.glb');
+```
+
+## Rebuild a model
+
+```bash
+pip install bpy numpy scikit-image
+python captain-drizzle/build_hero.py --render front,face --samples 64 --scale 1
+python gaming-pc/build_pc.py --render hero,inside,rear
+```
+
+Add `--glb` to export the full GLB. The `.web.glb` files are that export, compressed with glTF Transform (meshopt).
+
+## Add a model
+
+Make a folder named after its id with the same kinds of files, then add an entry to `catalog.json` and a row to the table above.

@@ -1,0 +1,95 @@
+{
+  "raw_base_url": "https://raw.githubusercontent.com/saquelain/models/main/",
+  "web_glb_requires": [
+    "EXT_meshopt_compression (three.js: loader.setMeshoptDecoder(MeshoptDecoder))",
+    "EXT_texture_webp"
+  ],
+  "full_glb_requires": [
+    "EXT_texture_webp"
+  ],
+  "models": [
+    {
+      "id": "gaming-pc",
+      "name": "Gaming PC",
+      "description": "Mid-tower gaming PC with a glass side panel, liquid cooler, triple-fan graphics card, RAM, fans and sleeved cables. Fictional brand, no real logos.",
+      "tags": [
+        "pc",
+        "computer",
+        "desktop",
+        "electronics",
+        "realistic",
+        "prop"
+      ],
+      "size_m": {
+        "width": 0.231,
+        "height": 0.507,
+        "depth": 0.462
+      },
+      "units": "metres",
+      "up_axis": "+Y in the GLB files, +Z in the .blend",
+      "front": "+Z in the GLB files, -Y in the .blend; the glass side is on -X",
+      "origin": "centre of the footprint, on the floor",
+      "animated": false,
+      "rigged": false,
+      "files": {
+        "web_glb": "gaming-pc/gaming_pc.web.glb",
+        "full_glb": "gaming-pc/gaming_pc.glb",
+        "blend": "gaming-pc/gaming_pc.blend",
+        "source_script": "gaming-pc/build_pc.py",
+        "parts_list": "gaming-pc/PARTS.md",
+        "previews": [
+          "gaming-pc/renders/hero.png",
+          "gaming-pc/renders/inside.png",
+          "gaming-pc/renders/rear.png"
+        ]
+      },
+      "triangles": {
+        "web_glb": 205444,
+        "full_glb": 205444
+      },
+      "notes": "Fan blades are separate nodes (names contain 'Polycarbonate_Frosted' or start with 'GPU_Fan'); spin them around their local Y. Hide the 'GlassPanel' node to open the case."
+    },
+    {
+      "id": "captain-drizzle",
+      "name": "Captain Drizzle",
+      "description": "Original cartoon storm superhero kid: blue cloud hair, coral mask, yellow raincoat cape and rain boots, holding a glowing lightning bolt. One boot stands on a small cloud.",
+      "tags": [
+        "character",
+        "superhero",
+        "cartoon",
+        "stylised",
+        "kid",
+        "storm"
+      ],
+      "size_m": {
+        "width": 0.868,
+        "height": 1.41,
+        "depth": 0.706
+      },
+      "units": "metres",
+      "up_axis": "+Y in the GLB files, +Z in the .blend",
+      "front": "+Z in the GLB files, -Y in the .blend",
+      "origin": "centre of the footprint, on the floor",
+      "animated": false,
+      "rigged": false,
+      "files": {
+        "web_glb": "captain-drizzle/captain_drizzle.web.glb",
+        "full_glb": "captain-drizzle/captain_drizzle.glb",
+        "blend": "captain-drizzle/captain_drizzle.blend",
+        "source_script": "captain-drizzle/build_hero.py",
+        "parts_list": "captain-drizzle/PARTS.md",
+        "previews": [
+          "captain-drizzle/renders/front.png",
+          "captain-drizzle/renders/face.png",
+          "captain-drizzle/renders/side.png",
+          "captain-drizzle/renders/back.png"
+        ]
+      },
+      "triangles": {
+        "web_glb": 177476,
+        "full_glb": 495416
+      },
+      "notes": "Static pose, no skeleton. Hide 'StepCloud' only if you re-pose the leg: the right boot rests on it. Original design, not based on an existing character."
+    }
+  ]
+}
