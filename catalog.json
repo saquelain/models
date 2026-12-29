@@ -267,6 +267,61 @@
           "turns_per_second": 0.12
         }
       ]
+    },
+    {
+      "id": "rupee-wallet",
+      "name": "Rupee wallet",
+      "description": "Thick navy wallet with white stitching, a strap clasp and a big rupee sign, two plain cards peeking out and seven rupee coins flying up in an arc. No words or brands.",
+      "tags": [
+        "wallet",
+        "money",
+        "coins",
+        "rupee",
+        "cards",
+        "fintech",
+        "payment",
+        "india",
+        "clay"
+      ],
+      "size_m": {
+        "width": 1.42,
+        "height": 1.86,
+        "depth": 0.5
+      },
+      "units": "arbitrary, made to fit a 2 x 2 x 2 box",
+      "up_axis": "+Y",
+      "front": "+Z",
+      "origin": "centre of the model",
+      "animated": false,
+      "rigged": false,
+      "files": {
+        "web_glb": "rupee-wallet/rupee_wallet.web.glb",
+        "full_glb": "rupee-wallet/rupee_wallet.glb",
+        "source_script": "rupee-wallet/createModel.js",
+        "parts_list": "rupee-wallet/PARTS.md",
+        "previews": [
+          "rupee-wallet/renders/front.png",
+          "rupee-wallet/renders/opening.png",
+          "rupee-wallet/renders/clasp.png",
+          "rupee-wallet/renders/back.png"
+        ],
+        "thumb": "rupee-wallet/thumb.webp"
+      },
+      "triangles": {
+        "web_glb": 45110,
+        "full_glb": 45110
+      },
+      "notes": "Made in Three.js, so there is no .blend. createModel.js exports createModel(THREE). Named parts: wallet, clasp, card1, card2, coin1 to coin7. clasp and the cards are children of wallet.",
+      "stage": "#ff7a2b",
+      "yaw": -26,
+      "light": 0.8,
+      "motion": [
+        {
+          "nodes": "^coin\\d$",
+          "axis": "y",
+          "turns_per_second": 0.12
+        }
+      ]
     }
   ],
   "gallery_fields": "stage = background colour, yaw = first angle in degrees, light = brightness (1 is normal), motion = parts that turn about their own origin (GLB axes). Used by index.html."
