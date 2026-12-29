@@ -1,6 +1,6 @@
 # 3D models
 
-Models built from Python scripts with Blender's `bpy` module. Every model has a script, GLB files, a parts list and preview renders, and all but the kirana shop (made in Three.js) have a Blender file.
+Models built from Python scripts with Blender's `bpy` module. Every model has a script, GLB files, a parts list and preview renders, and all but the kirana shops (made in Three.js) have a Blender file.
 
 `index.html` is a gallery of every model in 3D. It reads `catalog.json`, so a new entry there appears by itself.
 
@@ -10,6 +10,7 @@ Models built from Python scripts with Blender's `bpy` module. Every model has a 
 | [Captain Drizzle](captain-drizzle/) | <img src="captain-drizzle/renders/front.png" width="220"> | 0.868 x 1.41 x 0.706 | [web GLB](captain-drizzle/captain_drizzle.web.glb), [full GLB](captain-drizzle/captain_drizzle.glb), [.blend](captain-drizzle/captain_drizzle.blend) |
 | [Stopwatch](stopwatch/) | <img src="stopwatch/renders/front.png" width="220"> | 1.47 x 1.715 x 0.27 | [web GLB](stopwatch/stopwatch.web.glb), [full GLB](stopwatch/stopwatch.glb), [.blend](stopwatch/stopwatch.blend) |
 | [Kirana shop](kirana-shop/) | <img src="kirana-shop/renders/front.png" width="220"> | 1.59 x 1.9 x 1.4 (not real metres) | [web GLB](kirana-shop/kirana_shop.web.glb), [full GLB](kirana-shop/kirana_shop.glb), [Three.js module](kirana-shop/createModel.js) |
+| [Kirana shop, realistic](kirana-shop-real/) | <img src="kirana-shop-real/renders/front.png" width="220"> | 1.6 x 1.9 x 1.5 (not real metres) | [web GLB](kirana-shop-real/kirana_shop_real.web.glb), [full GLB](kirana-shop-real/kirana_shop_real.glb), [Three.js module](kirana-shop-real/createModel.js) |
 
 ## For AI assistants
 

@@ -210,6 +210,63 @@
           "turns_per_second": 0.12
         }
       ]
+    },
+    {
+      "id": "kirana-shop-real",
+      "name": "Kirana shop, realistic",
+      "description": "Small Indian neighbourhood grocery with real shop proportions: cloth awning on metal arms, glass jars and packets on two shelves, tiled paving, a card machine with a receipt, a big rupee sign and floating coins. No words or brands.",
+      "tags": [
+        "shop",
+        "store",
+        "kirana",
+        "grocery",
+        "india",
+        "rupee",
+        "fintech",
+        "payment",
+        "building",
+        "realistic",
+        "clay"
+      ],
+      "size_m": {
+        "width": 1.6,
+        "height": 1.9,
+        "depth": 1.5
+      },
+      "units": "arbitrary, made to fit a 2 x 2 x 2 box",
+      "up_axis": "+Y",
+      "front": "+Z",
+      "origin": "centre of the model",
+      "animated": false,
+      "rigged": false,
+      "files": {
+        "web_glb": "kirana-shop-real/kirana_shop_real.web.glb",
+        "full_glb": "kirana-shop-real/kirana_shop_real.glb",
+        "source_script": "kirana-shop-real/createModel.js",
+        "parts_list": "kirana-shop-real/PARTS.md",
+        "previews": [
+          "kirana-shop-real/renders/front.png",
+          "kirana-shop-real/renders/close.png",
+          "kirana-shop-real/renders/side.png",
+          "kirana-shop-real/renders/shelves.png"
+        ],
+        "thumb": "kirana-shop-real/thumb.webp"
+      },
+      "triangles": {
+        "web_glb": 48510,
+        "full_glb": 48510
+      },
+      "notes": "Made in Three.js, so there is no .blend. createModel.js exports createModel(THREE). Named parts: shop, awning, rupeeSign, counter, paymentMachine, receipt, coin1, coin2, coin3.",
+      "stage": "#ffb98a",
+      "yaw": -26,
+      "light": 0.8,
+      "motion": [
+        {
+          "nodes": "^coin\\d$",
+          "axis": "y",
+          "turns_per_second": 0.12
+        }
+      ]
     }
   ],
   "gallery_fields": "stage = background colour, yaw = first angle in degrees, light = brightness (1 is normal), motion = parts that turn about their own origin (GLB axes). Used by index.html."
