@@ -2,6 +2,8 @@
 
 Models built from Python scripts with Blender's `bpy` module. Every model has a script, a Blender file, GLB files, a parts list and preview renders.
 
+`index.html` is a gallery of every model in 3D. It reads `catalog.json`, so a new entry there appears by itself.
+
 | Model | Preview | Width x height x depth (m) | Files |
 |---|---|---|---|
 | [Gaming PC](gaming-pc/) | <img src="gaming-pc/renders/hero.png" width="220"> | 0.231 x 0.507 x 0.462 | [web GLB](gaming-pc/gaming_pc.web.glb), [full GLB](gaming-pc/gaming_pc.glb), [.blend](gaming-pc/gaming_pc.blend) |
@@ -46,3 +48,7 @@ Add `--glb` to export the full GLB. The `.web.glb` files are that export, compre
 ## Add a model
 
 Make a folder named after its id with the same kinds of files, then add an entry to `catalog.json` and a row to the table above.
+
+The gallery also needs `files.thumb` (a 640 x 480 picture) and, if you like, `stage`, `yaw`, `light` and `motion`
+(explained in `gallery_fields`). In the web GLB, give each mesh its own child node before compressing: the compressor moves
+the node that holds the mesh, which would shift the pivot of moving parts.

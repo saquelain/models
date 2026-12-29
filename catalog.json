@@ -41,13 +41,23 @@
           "gaming-pc/renders/hero.png",
           "gaming-pc/renders/inside.png",
           "gaming-pc/renders/rear.png"
-        ]
+        ],
+        "thumb": "gaming-pc/thumb.webp"
       },
       "triangles": {
         "web_glb": 205444,
         "full_glb": 205444
       },
-      "notes": "Fan blades are separate nodes (names contain 'Polycarbonate_Frosted' or start with 'GPU_Fan'); spin them around their local Y. Hide the 'GlassPanel' node to open the case."
+      "notes": "Fan blades are separate nodes (names contain 'Polycarbonate_Frosted' or start with 'GPU_Fan'); spin them around their local Y. Hide the 'GlassPanel' node to open the case.",
+      "stage": "#ff8b5c",
+      "yaw": 38,
+      "motion": [
+        {
+          "nodes": "^(Rad|Front|Rear)Fan\\d?_fan_Polycarbonate|^GPU_Fan\\d(?!.*(Hub|Ring))",
+          "axis": "y",
+          "turns_per_second": 1.4
+        }
+      ]
     },
     {
       "id": "captain-drizzle",
@@ -83,13 +93,16 @@
           "captain-drizzle/renders/face.png",
           "captain-drizzle/renders/side.png",
           "captain-drizzle/renders/back.png"
-        ]
+        ],
+        "thumb": "captain-drizzle/thumb.webp"
       },
       "triangles": {
         "web_glb": 177476,
         "full_glb": 495416
       },
-      "notes": "Static pose, no skeleton. Hide 'StepCloud' only if you re-pose the leg: the right boot rests on it. Original design, not based on an existing character."
+      "notes": "Static pose, no skeleton. Hide 'StepCloud' only if you re-pose the leg: the right boot rests on it. Original design, not based on an existing character.",
+      "stage": "#7fd0f5",
+      "yaw": -14
     },
     {
       "id": "stopwatch",
@@ -124,13 +137,25 @@
           "stopwatch/renders/angle.png",
           "stopwatch/renders/close.png",
           "stopwatch/renders/in_use.png"
-        ]
+        ],
+        "thumb": "stopwatch/thumb.webp"
       },
       "triangles": {
         "web_glb": 120488,
         "full_glb": 120488
       },
-      "notes": "Objects BODY, BUTTON, HAND, CAP. HAND turns about the dial centre. Ring colour is the material ACCENT_Ring (BODY slot 0). BUTTON pressed = 0.03 m down. Made in Blender 5.0; see PARTS.md."
+      "notes": "Objects BODY, BUTTON, HAND, CAP. HAND turns about the dial centre. Ring colour is the material ACCENT_Ring (BODY slot 0). BUTTON pressed = 0.03 m down. Made in Blender 5.0; see PARTS.md. The brushed-metal effect is only in the .blend: web viewers draw it white.",
+      "stage": "#ffcf33",
+      "yaw": -22,
+      "motion": [
+        {
+          "nodes": "^HAND$",
+          "axis": "z",
+          "turns_per_second": -1
+        }
+      ],
+      "light": 0.75
     }
-  ]
+  ],
+  "gallery_fields": "stage = background colour, yaw = first angle in degrees, light = brightness (1 is normal), motion = parts that turn about their own origin (GLB axes). Used by index.html."
 }

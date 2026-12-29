@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Model shelf</title>
+<meta name="claude:search" content="A gallery of 3D models: a gaming PC, a cartoon storm hero and a stopwatch, each on its own bright stage. Pick a model from the shelf, turn it by dragging, zoom, and see its size and download files. Works like a small model viewer or asset library.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--stage:#ffcf33;--ink:#17161a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--stage);color:var(--ink);font:16px/1.5 Rubik,"Segoe UI",system-ui,sans-serif;overflow-x:clip;transition:background .5s}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left),env(safe-area-inset-right))}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}
+h1{font-size:20px;font-weight:700;margin:0}
+h1 span{font-weight:400}
+input{font:inherit;color:inherit;width:min(260px,100%);height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:22px;background:#fff}
+input::placeholder{color:#5b5862}
+main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:8px 40px;align-items:center}
+#stage{position:relative;height:min(64vh,660px);min-height:340px}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+#stage canvas:active{cursor:grabbing}
+#note{position:absolute;inset:auto 0 50%;text-align:center;font-weight:500;margin:0}
+h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05;font-weight:700;margin:0 0 12px;text-wrap:balance}
+#about{margin:0 0 20px;max-width:46ch}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;margin:0 0 20px}
+dt{font-weight:500}dd{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:500 15px/1 Rubik,system-ui,sans-serif;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:22px;background:transparent;color:var(--ink);text-decoration:none;cursor:pointer}
+.btn:hover{background:#fff}
+.btn.main{background:var(--ink);color:#fff}
+.btn[aria-pressed=true]{background:#fff}
+#shelf{list-style:none;margin:20px 0 0;padding:0 0 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+#shelf button{width:100%;padding:0;border:0;border-radius:16px;background:var(--c);color:var(--ink);font:500 16px/1.3 Rubik,system-ui,sans-serif;text-align:left;cursor:pointer;overflow:hidden;box-shadow:0 0 0 2px var(--ink)}
+#shelf button[aria-current=true]{box-shadow:0 0 0 5px var(--ink)}
+#shelf img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain}
+#shelf b{display:block;padding:10px 14px 12px;background:#fff;font-weight:500}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}#stage{height:52vh}#shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Model shelf <span id="count"></span></h1><input id="find" type="search" placeholder="Search models" aria-label="Search models"></header>
+<main>
+<div id="stage"><p id="note" role="status">Loading models…</p></div>
+<section aria-live="polite">
+<h2 id="name"></h2><p id="about"></p>
+<dl id="facts"></dl>
+<div class="row" id="files"></div>
+<div class="row" style="margin-top:8px"><button class="btn" id="turn" aria-pressed="true">Auto turn</button><button class="btn" id="link">Copy file link</button></div>
+</section>
+</main>
+<ul id="shelf"></ul>
+<p id="none" hidden>No model matches that search.</p>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="module">
+// Everything here comes from catalog.json: add a model there and it appears on the shelf.
+const $=id=>document.getElementById(id), note=t=>{$('note').textContent=t;$('note').hidden=!t};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cat,cur,show=()=>{},turning=!still;
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const raw=f=>cat.raw_base_url+f;
+const cm=v=>v>=1?+v.toFixed(2)+' m':+(v*100).toFixed(1)+' cm';
+
+function pick(id){
+  const m=cat.models.find(m=>m.id===id)||cat.models[0]; cur=m;
+  document.body.style.background=m.stage||'#ffcf33';
+  $('name').textContent=m.name; $('about').textContent=m.description;
+  const s=m.size_m; $('facts').replaceChildren(...[['Width',cm(s.width)],['Height',cm(s.height)],['Depth',cm(s.depth)],['Triangles',m.triangles.web_glb.toLocaleString('en')]].flatMap(([a,b])=>[el('dt',{textContent:a}),el('dd',{textContent:b})]));
+  $('files').replaceChildren(...[['Web GLB',m.files.web_glb,1],['Full GLB',m.files.full_glb],['Blender file',m.files.blend],['Script',m.files.source_script]].filter(x=>x[1]).map(([t,f,main])=>el('a',{className:'btn'+(main?' main':''),textContent:t,href:raw(f),target:'_blank',rel:'noopener'})));
+  $('link').textContent='Copy file link';
+  for(const b of $('shelf').querySelectorAll('button'))b.setAttribute('aria-current',b.dataset.id===m.id);
+  show(m);
+}
+$('find').oninput=e=>{const q=e.target.value.trim().toLowerCase();let n=0;for(const li of $('shelf').children){li.hidden=!li.dataset.t.includes(q);n+=!li.hidden}$('none').hidden=n>0};
+$('turn').setAttribute('aria-pressed',turning);
+$('turn').onclick=()=>{turning=!turning;$('turn').setAttribute('aria-pressed',turning)};
+$('link').onclick=async()=>{try{await navigator.clipboard.writeText(raw(cur.files.web_glb));$('link').textContent='Copied'}catch{$('link').textContent='Copy was blocked'}};
+addEventListener('hashchange',()=>cat&&pick(location.hash.slice(1)));
+
+try{
+  const r=await fetch('catalog.json'); if(!r.ok)throw 0; cat=await r.json();
+  $('count').textContent=`(${cat.models.length})`;
+  $('shelf').append(...cat.models.map(m=>{
+    const b=el('button',{type:'button',onclick(){history.replaceState(null,'','#'+m.id);pick(m.id);$('stage').scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})}},el('img',{src:m.files.thumb||m.files.previews[0],alt:'',loading:'lazy'}),el('b',{textContent:m.name}));
+    b.dataset.id=m.id;b.style.setProperty('--c',m.stage||'#fff');
+    const li=el('li',{},b);li.dataset.t=[m.name,m.description,...m.tags].join(' ').toLowerCase();return li}));
+  pick(location.hash.slice(1)||cat.models.at(-1).id);
+}catch{note('The model list did not load. Reload the page to try again.')}
+
+if(cat)try{
+  const THREE=await import('three');
+  const [{OrbitControls},{GLTFLoader},{MeshoptDecoder},{RoomEnvironment}]=await Promise.all(['controls/OrbitControls.js','loaders/GLTFLoader.js','libs/meshopt_decoder.module.js','environments/RoomEnvironment.js'].map(f=>import('three/addons/'+f)));
+  const R=new THREE.WebGLRenderer({antialias:true,alpha:true}); R.setPixelRatio(Math.min(devicePixelRatio,2)); R.toneMapping=THREE.NeutralToneMapping; R.shadowMap.enabled=true; R.shadowMap.type=THREE.PCFSoftShadowMap;
+  $('stage').prepend(R.domElement); R.domElement.setAttribute('aria-label','3D view, drag to turn'); R.domElement.setAttribute('role','img');
+  const S=new THREE.Scene(), pm=new THREE.PMREMGenerator(R); S.environment=pm.fromScene(new RoomEnvironment(),.03).texture; S.environmentIntensity=.75;
+  const C=new THREE.PerspectiveCamera(28,1,.05,50), ctl=new OrbitControls(C,R.domElement);
+  Object.assign(ctl,{enableDamping:true,enablePan:false,maxPolarAngle:1.62}); R.domElement.style.touchAction='pan-y';
+  const sun=new THREE.DirectionalLight('#fff',2.2); sun.position.set(-2,3.2,2.6); sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.radius=6; sun.shadow.bias=-.0006; sun.shadow.normalBias=.01;
+  Object.assign(sun.shadow.camera,{left:-1.2,right:1.2,top:1.2,bottom:-1.2,near:.5,far:9}); S.add(sun);
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(6,48),new THREE.ShadowMaterial({opacity:.28})); floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; S.add(floor);
+  const table=new THREE.Group(); S.add(table);
+  const L=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), kept=new Map(); let on=null,job=0;
+  const fit=()=>{const w=$('stage').clientWidth,h=$('stage').clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();
+    if(!on)return;const t=Math.tan(C.fov*Math.PI/360),d=Math.max(on.h/2/t,on.r/(t*C.aspect))*1.13+on.r*.6,v=C.position.clone().sub(ctl.target);if(!v.lengthSq()||on.fresh)v.set(0,.16,1);on.fresh=false;ctl.target.set(0,on.h/2,0);C.position.copy(ctl.target).addScaledVector(v.normalize(),d);ctl.minDistance=d*.35;ctl.maxDistance=d*1.6};
+  show=async m=>{
+    const n=++job;
+    try{
+      let o=kept.get(m.id);
+      if(!o){
+        note('Loading '+m.name+'…'); if(on)on.g.visible=false;
+        const f=await fetch(m.files.web_glb); if(!f.ok)throw 0;
+        const all=+f.headers.get('content-length'),bits=[];let got=0;
+        for(const rd=f.body.getReader();;){const{done,value}=await rd.read();if(done)break;bits.push(value);got+=value.length;if(n===job)note(`Loading ${m.name}… ${all>=got?Math.round(got/all*100)+'%':(got/1e6).toFixed(1)+' MB'}`)}
+        const g=(await L.parseAsync(await new Blob(bits).arrayBuffer(),'')).scene;
+        // scale every model to 1 unit and stand it on the floor, centred on the turntable
+        const b=new THREE.Box3().setFromObject(g),z=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3()),k=1/Math.max(z.x,z.y,z.z);
+        g.scale.setScalar(k);g.position.set(-c.x*k,-b.min.y*k,-c.z*k);
+        g.traverse(q=>{if(q.isMesh){q.castShadow=!q.material.transparent;q.receiveShadow=true}});
+        const mv=[];for(const w of m.motion||[]){const re=new RegExp(w.nodes);g.traverse(q=>re.test(q.name)&&mv.push([q,'xyz'.indexOf(w.axis),w.turns_per_second*Math.PI*2]))}
+        o={g:new THREE.Group(),h:z.y*k,r:Math.hypot(z.x,z.z)*k/2,mv};o.g.add(g);kept.set(m.id,o);table.add(o.g);
+      }
+      if(n!==job)return void(o.g.visible=o===on);
+      if(on)on.g.visible=false; on=o;o.g.visible=true;o.fresh=true;table.rotation.y=(m.yaw||0)*Math.PI/180;S.environmentIntensity=.75*(m.light||1);sun.intensity=2.2*(m.light||1);note('');fit();
+      window.__shown={id:m.id,parts:o.mv.length};
+    }catch{if(n===job)note(m.name+' did not load. Pick it again to retry.')}
+  };
+  const ro=new ResizeObserver(fit);ro.observe($('stage'));
+  const ax=[new THREE.Vector3(1,0,0),new THREE.Vector3(0,1,0),new THREE.Vector3(0,0,1)];let last=0,held=false;
+  ctl.addEventListener('start',()=>held=true);ctl.addEventListener('end',()=>held=false);
+  R.setAnimationLoop(t=>{const dt=Math.min(.05,(t-last)/1000);last=t;if(on){if(turning&&!held)table.rotation.y+=dt*.45;if(!still)for(const[q,a,s]of on.mv)q.rotateOnAxis(ax[a],s*dt)}ctl.update();R.render(S,C)});
+  window.__three={table,get on(){return on}};
+  show(cur);
+}catch(e){console.error(e);note('The 3D view needs WebGL, which this browser has off. The pictures and downloads still work.')}
+</script>
+</body>
+</html>
