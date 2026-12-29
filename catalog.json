@@ -90,6 +90,47 @@
         "full_glb": 495416
       },
       "notes": "Static pose, no skeleton. Hide 'StepCloud' only if you re-pose the leg: the right boot rests on it. Original design, not based on an existing character."
+    },
+    {
+      "id": "stopwatch",
+      "name": "Stopwatch",
+      "description": "Chunky steel stopwatch with a black dial, coloured ring, sweep hand and a blank window for digits. No numbers or brand.",
+      "tags": [
+        "stopwatch",
+        "timer",
+        "clock",
+        "sport",
+        "prop"
+      ],
+      "size_m": {
+        "width": 1.47,
+        "height": 1.715,
+        "depth": 0.27
+      },
+      "units": "metres",
+      "up_axis": "+Y in the GLB files, +Z in the .blend",
+      "front": "+Z in the GLB files, -Y in the .blend",
+      "origin": "centre of the dial (1 m wide), not the floor",
+      "animated": false,
+      "rigged": false,
+      "files": {
+        "web_glb": "stopwatch/stopwatch.web.glb",
+        "full_glb": "stopwatch/stopwatch.glb",
+        "blend": "stopwatch/stopwatch.blend",
+        "source_script": "stopwatch/make_stopwatch.py",
+        "parts_list": "stopwatch/PARTS.md",
+        "previews": [
+          "stopwatch/renders/front.png",
+          "stopwatch/renders/angle.png",
+          "stopwatch/renders/close.png",
+          "stopwatch/renders/in_use.png"
+        ]
+      },
+      "triangles": {
+        "web_glb": 120488,
+        "full_glb": 120488
+      },
+      "notes": "Objects BODY, BUTTON, HAND, CAP. HAND turns about the dial centre. Ring colour is the material ACCENT_Ring (BODY slot 0). BUTTON pressed = 0.03 m down. Made in Blender 5.0; see PARTS.md."
     }
   ]
 }

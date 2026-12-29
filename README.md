@@ -6,6 +6,7 @@ Models built from Python scripts with Blender's `bpy` module. Every model has a 
 |---|---|---|---|
 | [Gaming PC](gaming-pc/) | <img src="gaming-pc/renders/hero.png" width="220"> | 0.231 x 0.507 x 0.462 | [web GLB](gaming-pc/gaming_pc.web.glb), [full GLB](gaming-pc/gaming_pc.glb), [.blend](gaming-pc/gaming_pc.blend) |
 | [Captain Drizzle](captain-drizzle/) | <img src="captain-drizzle/renders/front.png" width="220"> | 0.868 x 1.41 x 0.706 | [web GLB](captain-drizzle/captain_drizzle.web.glb), [full GLB](captain-drizzle/captain_drizzle.glb), [.blend](captain-drizzle/captain_drizzle.blend) |
+| [Stopwatch](stopwatch/) | <img src="stopwatch/renders/front.png" width="220"> | 1.47 x 1.715 x 0.27 | [web GLB](stopwatch/stopwatch.web.glb), [full GLB](stopwatch/stopwatch.glb), [.blend](stopwatch/stopwatch.blend) |
 
 ## For AI assistants
 
@@ -18,7 +19,7 @@ Which file to use:
 
 - **`*.web.glb`**: websites and games. Small, but the loader needs meshopt support.
 - **`*.glb`**: other tools. Same model without geometry compression.
-- **`*.blend`**: editing and rendering in Blender (made with 5.3).
+- **`*.blend`**: editing and rendering in Blender (made with 5.3; the stopwatch with 5.0).
 - **`build_*.py`**: changing the model itself.
 
 In three.js:
@@ -37,6 +38,7 @@ const { scene: model } = await loader.loadAsync('captain_drizzle.web.glb');
 pip install bpy numpy scikit-image
 python captain-drizzle/build_hero.py --render front,face --samples 64 --scale 1
 python gaming-pc/build_pc.py --render hero,inside,rear
+python stopwatch/make_stopwatch.py stopwatch/stopwatch.blend
 ```
 
 Add `--glb` to export the full GLB. The `.web.glb` files are that export, compressed with glTF Transform (meshopt).
