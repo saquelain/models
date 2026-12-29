@@ -1,6 +1,6 @@
 # 3D models
 
-Models built from Python scripts with Blender's `bpy` module. Every model has a script, GLB files, a parts list and preview renders, and all but the kirana shops and the wallet (made in Three.js) have a Blender file.
+Models built from Python scripts with Blender's `bpy` module. Every model has a script, GLB files, a parts list and preview renders, and all but the kirana shops, the wallet and the kite (made in Three.js) have a Blender file.
 
 `index.html` is a gallery of every model in 3D. It reads `catalog.json`, so a new entry there appears by itself.
 
@@ -12,6 +12,7 @@ Models built from Python scripts with Blender's `bpy` module. Every model has a 
 | [Kirana shop](kirana-shop/) | <img src="kirana-shop/renders/front.png" width="220"> | 1.59 x 1.9 x 1.4 (not real metres) | [web GLB](kirana-shop/kirana_shop.web.glb), [full GLB](kirana-shop/kirana_shop.glb), [Three.js module](kirana-shop/createModel.js) |
 | [Kirana shop, realistic](kirana-shop-real/) | <img src="kirana-shop-real/renders/front.png" width="220"> | 1.6 x 1.9 x 1.5 (not real metres) | [web GLB](kirana-shop-real/kirana_shop_real.web.glb), [full GLB](kirana-shop-real/kirana_shop_real.glb), [Three.js module](kirana-shop-real/createModel.js) |
 | [Rupee wallet](rupee-wallet/) | <img src="rupee-wallet/renders/front.png" width="220"> | 1.42 x 1.86 x 0.5 (not real metres) | [web GLB](rupee-wallet/rupee_wallet.web.glb), [full GLB](rupee-wallet/rupee_wallet.glb), [Three.js module](rupee-wallet/createModel.js) |
+| [Patang kite](patang-kite/) | <img src="patang-kite/renders/front.png" width="220"> | 1.84 x 1.78 x 0.66 (not real metres) | [web GLB](patang-kite/patang_kite.web.glb), [full GLB](patang-kite/patang_kite.glb), [Three.js module](patang-kite/createModel.js) |
 
 ## For AI assistants
 

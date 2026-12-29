@@ -322,6 +322,54 @@
           "turns_per_second": 0.12
         }
       ]
+    },
+    {
+      "id": "patang-kite",
+      "name": "Patang kite",
+      "description": "Traditional Indian fighter kite climbing in the wind: curved navy and white paper panels, a rupee sign, bamboo-style sticks on the back, a peach fin and a long S-shaped string, with two small kites behind. No words or brands.",
+      "tags": [
+        "kite",
+        "patang",
+        "india",
+        "festival",
+        "rupee",
+        "fintech",
+        "flight",
+        "paper"
+      ],
+      "size_m": {
+        "width": 1.84,
+        "height": 1.78,
+        "depth": 0.66
+      },
+      "units": "arbitrary, made to fit a 2 x 2 x 2 box",
+      "up_axis": "+Y",
+      "front": "+Z",
+      "origin": "centre of the model",
+      "animated": false,
+      "rigged": false,
+      "files": {
+        "web_glb": "patang-kite/patang_kite.web.glb",
+        "full_glb": "patang-kite/patang_kite.glb",
+        "source_script": "patang-kite/createModel.js",
+        "parts_list": "patang-kite/PARTS.md",
+        "previews": [
+          "patang-kite/renders/front.png",
+          "patang-kite/renders/close.png",
+          "patang-kite/renders/side.png",
+          "patang-kite/renders/back.png"
+        ],
+        "thumb": "patang-kite/thumb.webp"
+      },
+      "triangles": {
+        "web_glb": 30552,
+        "full_glb": 30552
+      },
+      "notes": "Made in Three.js, so there is no .blend. createModel.js exports createModel(THREE). Named parts: mainKite, fin, string, smallKite1, smallKite2. fin is a child of mainKite.",
+      "stage": "#8ec5ff",
+      "yaw": -20,
+      "light": 0.8,
+      "motion": []
     }
   ],
   "gallery_fields": "stage = background colour, yaw = first angle in degrees, light = brightness (1 is normal), motion = parts that turn about their own origin (GLB axes). Used by index.html."
